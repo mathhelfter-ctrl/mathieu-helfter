@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title data-fr="Mathieu Helfter · Mathématiques">Mathieu Helfter · Mathematics</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="fern-favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="assets/scripts/site.js" defer></script>
+</head>
+<body>
+<div id="mh-mathematics" lang="en" aria-label="Mathieu Helfter’s mathematics website" data-fr-aria-label="Site de mathématiques de Mathieu Helfter">
+  <div class="mh-sheet">
+    <header class="mh-mast">
+      <div class="mh-identity">
+        <button id="mh-appearance" type="button" aria-label="Switch appearance" data-fr-aria-label="Changer de thème">
+          <span class="mh-moon" aria-hidden="true"><i data-lucide="moon"></i><span>☾</span></span>
+          <span class="mh-sun" aria-hidden="true"><i data-lucide="sun"></i><span>☼</span></span>
+        </button>
+        <a class="mh-word" href="./" data-go="home" aria-label="Mathieu Helfter, home" data-fr-aria-label="Mathieu Helfter, accueil">
+          <img id="mh-fern" src="assets/images/fractal-fern.png" hidden alt="">
+          <canvas id="mh-seal" aria-hidden="true"></canvas>
+          <span id="mh-imprint" data-fr="Mathématiques">Mathematics</span>
+        </a>
+      </div>
+      <nav class="mh-nav" aria-label="Main pages" data-fr-aria-label="Navigation principale">
+        <a href="./" data-go="home" aria-current="page" data-fr="Accueil">Welcome</a>
+        <a href="research/" data-go="research" data-fr="Recherche">Research</a>
+        <a href="teaching/" data-go="teaching" data-fr="Enseignement">Teaching</a>
+        <a href="seminars/" data-go="seminars" data-fr="Séminaires">Seminars</a>
+        <a href="contact/" data-go="contact">Contact</a>
+      </nav>
+      <div id="mh-language" role="group" aria-label="Language" data-fr-aria-label="Langue">
+        <button type="button" lang="fr" aria-label="Français" aria-pressed="false">FR</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" lang="en" aria-label="English" aria-pressed="true">EN</button>
+      </div>
+    </header>
+    <main>
+      <section id="mh-home" data-sheet="home" class="mh-page" aria-labelledby="mh-name">
+        <div class="mh-intro">
+          <div class="mh-namebox">
+            <h1 id="mh-name">Mathieu <span>Helfter</span></h1>
+            <p class="mh-position" data-fr="Postdoctorant ">Postdoctoral researcher <span>·</span> <b>ISTA</b></p>
+          </div>
+          <img id="mh-photo" src="pp_mh.jpg" width="1458" height="1600" alt="Mathieu Helfter">
+          <div class="mh-about">
+            <p data-fr="Je suis mathématicien français. Depuis octobre 2024, je suis postdoctorant à l’Institute of Science and Technology Austria (ISTA), où je travaille avec Vadim Kaloshin. J’ai auparavant soutenu ma thèse sous la direction de Pierre Berger.">I am a French mathematician. Since October 2024, I have been a postdoctoral researcher at the Institute of Science and Technology Austria (ISTA), working with Vadim Kaloshin. Before that, I defended my PhD under the supervision of Pierre Berger.</p>
+            <p data-fr="Mes travaux de | concernent les | et la |. Je m’intéresse particulièrement à la complexité des systèmes dynamiques, aux questions de rigidité et à la géométrie fractale en dimension infinie.">My <a href="research/" data-go="research" data-fr="recherche">research</a> concerns <em data-fr="systèmes dynamiques">dynamical systems</em> and <em data-fr="géométrie fractale">fractal geometry</em>. I am particularly interested in the complexity of dynamical systems, questions of rigidity, and fractal geometry in infinite dimensions.</p>
+            <div class="mh-quick">
+              <a target="_blank" rel="noopener noreferrer" href="MH_CV_english.pdf" data-fr="CV anglais (PDF) ">English CV (PDF) <span aria-hidden="true">↗</span></a>
+              <a target="_blank" rel="noopener noreferrer" href="MH_CV_francais.pdf" lang="fr">CV français (PDF) <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+        <section class="mh-learn">
+          <h2 class="mh-label" data-fr="Mathématiques interactives">Interactive mathematics</h2>
+          <div class="mh-exhibit">
+            <a class="mh-feature" href="standard-map/" data-go="standard">
+              <h3 data-fr="L’application standard, les courbes KAM et la fonction | de Mather">The standard map: KAM curves and Mather's <em>β</em>-function</h3>
+              <p class="mh-invite" data-fr="Peut-on deviner les impulsions qui animent un pendule sans jamais le voir bouger ?">Can we guess the impulses that drive a pendulum without ever seeing it move?</p>
+              <span class="mh-forward"><span id="mh-action" data-fr="Explorer">Explore</span> <span aria-hidden="true">→</span></span>
+            </a>
+            <figure class="mh-portrait">
+              <button type="button" id="mh-trace" aria-label="Select an orbit on the phase portrait" aria-describedby="mh-keys" aria-pressed="false" data-fr-aria-label="Choisir une orbite dans le portrait de phase">
+                <canvas id="mh-islands" aria-hidden="true"></canvas>
+                <canvas id="mh-trajectory" aria-hidden="true"></canvas>
+              </button>
+              <figcaption class="mh-legend" id="mh-hint" data-fr="Tracer une orbite">Trace an orbit</figcaption>
+              <span class="mh-sr" id="mh-keys" data-fr="Les flèches déplacent le point de départ. Entrée sélectionne l’orbite. Échap annule la sélection.">Arrow keys move the starting point. Enter selects the orbit. Escape clears the selection.</span>
+              <span class="mh-sr" id="mh-announce" role="status" aria-live="polite"></span>
+            </figure>
+          </div>
+        </section>
+        <section class="mh-reading">
+          <div>
+            <h2 class="mh-label" data-fr="Vulgarisation">Science outreach</h2>
+            <h3 class="mh-title-link" lang="fr"><a target="_blank" rel="noopener noreferrer" href="https://www.insmi.cnrs.fr/fr/cnrsinfo/pres-dune-dynamique-stagnante-avec-le-temps-et-une-loupe-tout-peut-arriver">Près d’une dynamique stagnante, avec le temps et une loupe, tout peut arriver <span aria-hidden="true">↗</span></a></h3>
+          </div>
+          <p data-fr="Avec Pierre Berger et Nicolas Gourmelon pour les |.">With Pierre Berger and Nicolas Gourmelon for <em>Lettres de l’INSMI</em> (in French).</p>
+        </section>
+      </section>
+    </main>
+    <div class="mh-inks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</div>
+</body>
+</html>
