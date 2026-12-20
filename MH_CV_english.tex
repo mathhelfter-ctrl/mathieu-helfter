@@ -1,0 +1,250 @@
+  \documentclass[11pt,a4paper,sans]{moderncv}        % possible options include font size ('10pt', '11pt' and '12pt'), paper size ('a4paper', 'letterpaper', 'a5paper', 'legalpaper', 'executivepaper' and 'landscape') and font family ('sans' and 'roman')
+
+  % moderncv themes
+  \moderncvstyle{classic}                             % style options are 'casual' (default), 'classic', 'banking', 'oldstyle' and 'fancy'
+  \moderncvcolor{purple}                               % color options 'black', 'blue' (default), 'burgundy', 'green', 'grey', 'orange', 'purple' and 'red'
+  %\renewcommand{\familydefault}{\sfdefault}         % to set the default font; use '\sfdefault' for the default sans serif font, '\rmdefault' for the default roman one, or any tex font name
+  %\nopagenumbers{}                                  % uncomment to suppress automatic page numbering for CVs longer than one page
+
+  % adjust the page margins
+  \usepackage[scale=0.78]{geometry}
+  \setlength{\hintscolumnwidth}{3cm}                 % keep long date ranges aligned
+  \usepackage{needspace}
+  %\setlength{\makecvheadnamewidth}{10cm}            % for the 'classic' style, if you want to force the width allocated to your name and avoid line breaks. be careful though, the length is normally calculated to avoid any overlap with your personal info; use this at your own typographical risks...
+
+  % font loading
+  % for luatex and xetex, do not use inputenc and fontenc
+  % see https://tex.stackexchange.com/a/496643
+  \ifxetexorluatex
+    \usepackage{fontspec}
+    \usepackage{unicode-math}
+    \defaultfontfeatures{Ligatures=TeX}
+    \setmainfont{Latin Modern Roman}
+    \setsansfont{Latin Modern Sans}
+    \setmonofont{Latin Modern Mono}
+    \setmathfont{Latin Modern Math} 
+  \else
+    \usepackage[T1]{fontenc}
+    \usepackage{lmodern}
+  \fi
+
+  % document language
+  \usepackage[english]{babel}
+
+  % personal data
+  \name{Mathieu}{Helfter}
+  \title{Postdoctoral Researcher in Dynamical Systems}
+  \title{Postdoctoral Researcher at ISTA}
+  \quote{Research interests: dynamical systems and fractal geometry}
+
+  % optional, remove / comment the line if not wanted
+  \born{24 January 1996}                                 % optional, remove / comment the line if not wanted
+  %\address{street and number}{postcode city}{country}% optional, remove / comment the line if not wanted; the "postcode city" and "country" arguments can be omitted or provided empty
+  \phone[mobile]{+33 6 34 44 18 28}
+  \email{mathieu.helfter@ist.ac.at}                              % optional, remove / comment the line if not wanted
+  \homepage{mathhelfter-ctrl.github.io/mathieu-helfter/}
+
+  % Social icons
+  %\social[linkedin]{john.doe}                        % optional, remove / comment the line if not wanted
+  %\social[xing]{john\_doe}                           % optional, remove / comment the line if not wanted
+  %\social[twitter]{ji\_doe}                             % optional, remove / comment the line if not wanted
+  %\social[github]{jdoe}                              % optional, remove / comment the line if not wanted
+  %\social[gitlab]{jdoe}                              % optional, remove / comment the line if not wanted
+  % \social[stackoverflow]{0000000/johndoe}            % optional, remove / comment the line if not wanted
+  % \social[bitbucket]{jdoe}                           % optional, remove / comment the line if not wanted
+  % \social[skype]{jdoe}                               % optional, remove / comment the line if not wanted
+  % \social[orcid]{0000-0000-000-000}                  % optional, remove / comment the line if not wanted
+  % \social[researchgate]{jdoe}                        % optional, remove / comment the line if not wanted
+  % \social[researcherid]{jdoe}                        % optional, remove / comment the line if not wanted
+  % \social[telegram]{jdoe}                            % optional, remove / comment the line if not wanted
+  % \social[whatsapp]{12345678901}                     % optional, remove / comment the line if not wanted
+  % \social[signal]{12345678901}                       % optional, remove / comment the line if not wanted
+  % \social[matrix]{@johndoe:matrix.org}               % optional, remove / comment the line if not wanted
+  % \social[googlescholar]{googlescholarid}            % optional, remove / comment the line if not wanted
+
+
+  %\extrainfo{additional information}                 % optional, remove / comment the line if not wanted
+  %\photo[64pt][0.4pt]{picture}                       % optional, remove / comment the line if not wanted; '64pt' is the height the picture must be resized to, 0.4pt is the thickness of the frame around it (put it to 0pt for no frame) and 'picture' is the name of the picture file
+  %\quote{Some quote}                                 % optional, remove / comment the line if not wanted
+
+  % bibliography adjustments (only useful if you make citations in your resume, or print a list of publications using BibTeX)
+  %   to show numerical labels in the bibliography (default is to show no labels)
+  %\makeatletter\renewcommand*{\bibliographyitemlabel}{\@biblabel{\arabic{enumiv}}}\makeatother
+  \renewcommand*{\bibliographyitemlabel}{[\arabic{enumiv}]}
+  %   to redefine the bibliography heading string ("Publications")
+  %\renewcommand{\refname}{Articles}
+
+  % bibliography with mutiple entries
+  %\usepackage{multibib}
+  %\newcites{book,misc}{{Books},{Others}}
+  %----------------------------------------------------------------------------------
+  %            content
+  %----------------------------------------------------------------------------------
+
+  \begin{document}
+  %\begin{CJK*}{UTF8}{gbsn}                          % to typeset your resume in Chinese using CJK
+  %-----       resume       ---------------------------------------------------------
+  \makecvtitle
+
+  \section{Education}
+  \cventry{2021--2024}{PhD in Mathematics}{Sorbonne Université, IMJ-PRG, CNRS}{}{
+  }{\emph{Thesis: ``Complexity and Bifurcation of the Identity.''}\\Supervisor: Pierre Berger}
+
+  \cventry{2020--2021}{Internship with Dmitry Turaev and Pierre Berger}{}{}{}{}
+
+  \cventry{2019--2020}{Master’s Degree in Random Models and Probability}{LPSM, Sorbonne Université}{}{Highest Honors}{}
+
+  \cventry{2018--2019}{M1 Jacques Hadamard – Mathematics and Applications Track}{École Normale Supérieure (ENS) Paris-Saclay}{}{}{\emph{Normalien élève} (trainee civil servant), 2017--2021}
+
+  \cventry{2017--2018}{Bachelor’s Degree (L3) in Mathematics}{ENS Paris-Saclay}{}{}{}
+
+  \cventry{2014--2017}{Preparatory Classes (MP*)}{Lycée Louis-le-Grand}{}{}{}
+
+  \cventry{2014}{French Baccalauréat (Scientific Track)}{}{}{Highest Honors}{}
+
+  % \section{Master thesis}
+  % \cvitem{title}{\emph{Title}}
+  % \cvitem{supervisors}{Supervisors}
+  % \cvitem{description}{Short thesis abstract}
+
+  \section{Positions}
+  \cventry{Oct. 2024--present}{Postdoctoral Researcher}{Institute of Science and Technology Austria (ISTA)}{}{
+  }{Kaloshin Group; supervisor: Vadim Kaloshin}
+
+
+
+  \section{Publications and Preprints}
+
+
+  \cventry{1.}{Every Diffeomorphism Is a Total Renormalization of a Map Close to the Identity}{2024}{with P. Berger and N. Gourmelon; Inventiones Mathematicae}{\url{https://doi.org/10.1007/s00222-024-01305-w}}{}
+
+  \cventry{2.}{Scales}{Mathematische Zeitschrift}{2025}{\url{ https://doi.org/10.1007/s00209-025-03719-5}}{}
+
+
+  \cventry{3.}{Sets with Arbitrary Hausdorff and Packing Scales in Infinite-Dimensional Banach Spaces}{2025}{Journal of Fractal Geometry}{\url{https://ems.press/journals/jfg/articles/14299261}}{}
+
+
+  \cventry{4.}{Infinite Dimensional Multifractal Analysis of the Wiener Measure}{with Ai-Hua Fan}{\url{https://arxiv.org/abs/2512.06984}}{}{}
+
+
+  \cventry{5.}{Jet rigidity of Mather's $\beta$-function and complexified KAM curves holomorphic in potential for analytic standard maps}{2026}{\url{https://arxiv.org/abs/2609.15617}}{}{}
+
+
+  \cventry{6.}{Multifractal analysis of Gaussian measures on Hilbert spaces}{with A. Fan, L. Liao, D. Ren and X. Zhang}{\url{https://doi.org/10.48550/arXiv.2612.21115}}{}{}
+
+  \newpage
+  \section{Other Scientific Contributions}
+
+  \cventry{Sep. 2025}{Near a Stagnant Dynamical System, with Time and a Magnifying Glass, Anything Can Happen}{Scientific outreach article}{Lettres de l'INSMI; with Pierre Berger and Nicolas Gourmelon}{(in french)}{\tiny \url{https://www.insmi.cnrs.fr/fr/cnrsinfo/pres-dune-dynamique-stagnante-avec-le-temps-et-une-loupe-tout-peut-arriver}}
+
+  \cventry{Oct. 2024}{Complexity and Bifurcation of the Identity}{PhD thesis manuscript}{under the supervision of Pierre Berger}{\url{https://theses.hal.science/tel-04906262/document}}{}
+
+
+  %\Needspace{7\baselineskip}
+  % Keep the additional talks and the rest of the CV within three pages.
+  \linespread{0.93}\selectfont
+  \section{Conferences and Seminars -- Upcoming Talks}
+
+  \cventry{8 Feb. 2027}{Séminaire Géométrie et applications}{IRMA}{Université de Strasbourg}{France}{}
+
+  \cventry{21 Jan. 2027}{Séminaire de Topologie, Géométrie et Algèbre}{Laboratoire Jean Leray}{Université de Nantes}{France}{}
+
+  \cventry{8 Jan. 2027}{Séminaire équipe GDAC}{Institut de Mathématiques de Marseille}{France}{}{}
+
+  \section{Conferences and Seminars -- Talks Given}
+
+
+  \cventry{18 Nov. 2026}{Dynamical Systems and Applications}{Universitat de Barcelona}{Spain}{}{}
+
+  \cventry{14--18 Sep. 2026}{Fields--CNAM Nonlinear Days 2026}{Fields Institute}{Toronto, Canada}{}{}
+
+  \cventry{17 Jun. 2026}{New Directions in Thermodynamic Formalism}{CIRM}{Marseille, France}{}{}
+
+  \cventry{8 Jun. 2026}{Fractals and Related Fields 5}{Porquerolles}{France}{}{}
+
+  \cventry{18--22 May 2026}{Real and Complex Wild Dynamics}{UiT The Arctic University of Norway}{Tromsø, Norway}{}{}
+  \cventry{17 Apr. 2026}{Budapest--Vienna Dynamics Seminar (BudWiser)}{}{}{}{}
+
+  \cventry{8 Apr. 2026}{Internal Dynamics Seminar}{ISTA}{Austria}{}{}
+
+
+  \cventry{4 Feb. 2026}{S\'eminaire de l'\'equipe SD}{Universit\'e Paris XIII}{France}{}{}
+
+  \cventry{13 Jan. 2026}{MathPhys Analysis Seminar}{ISTA}{Austria}{}{}
+
+  \cventry{6 Jan. 2026}{Wild Dynamics Working Group}{IMJ-PRG, Sorbonne Universit\'e}{France}{}{}
+
+  \cventry{5 Jan. 2026}{Ergodic Theory and Dynamical Systems Working Group}{Laboratory of Mathematics of Orsay}{France}{}{}
+
+  \cventry{17 Oct. 2025}{BudWiser}{ISTA}{Klosterneuburg, Austria}{}{}
+
+  \cventry{10 Apr. 2025}{Seminar at Wuhan University}{Wuhan University}{China}{}{}
+
+  \cventry{17 Dec. 2024}{Wild Dynamical Systems Working Group}{IMJ-PRG, Sorbonne Universit\'e}{France}{}{}
+
+  \cventry{13 Dec. 2024}{Dynamical Systems Seminar}{IMJ-PRG, Sorbonne Universit\'e}{France}{}{}
+
+  \cventry{13--17 Nov. 2024}{Workshop on Dynamical Systems and Related Topics}{Penn State University}{United States}{}{}
+
+  \cventry{7 Nov. 2024}{Maryland Dynamics Seminar}{University of Maryland}{United States}{}{}
+
+  \cventry{7 Oct. 2024}{PhD Defence}{IMJ-PRG, Sorbonne Universit\'e}{France}{}{}
+
+  \cventry{10--14 Jun. 2024}{Equadiff 2024}{Karlstad University}{Sweden}{}{}
+
+  \cventry{27 Feb. 2024}{DynamIST Seminar}{ISTA}{Austria}{}{}
+
+  \cventry{23 Feb. 2024}{BudWiser}{Budapest University of Technology and Economics}{Budapest, Hungary}{}{}
+
+  \cventry{27 Nov.--1 Dec. 2023}{Lyapunov Exponents and Smooth Ergodic Theory}{Paraty-RJ}{Brazil}{}{}
+
+  \cventry{26--31 Mar. 2023}{French--Japanese Workshop on Real and Complex H\'enon Maps}{Kyoto University}{Japan}{}{}
+
+  \cventry{12--20 Mar. 2022}{Focused Research Group: Computability and Complexity of Statistical Behaviour of Dynamical Systems}{BIRS, Banff}{Canada}{}{}
+
+  \cventry{6--10 Sep. 2021}{$2^{nd}$ Workshop on Wild Dynamical Systems}{S\~ao Miguel, Azores}{Portugal}{}{}
+ 
+
+  \vspace*{1cm}
+  \section{Conference and Seminar Organization}
+
+  \cventry{Sep. 2026}{DynamIST Summer School 2026}{Organizer}{Strobl, Austria}{}{}
+
+  \cventry{Sep. 2025}{DynamIST Summer School 2025}{Organizer}{Strobl, Austria}{}{}
+
+  \cventry{2024--present}{DynamIST Weekly Seminar}{Co-organizer}{ISTA, Klosterneuburg, Austria}{}{}
+
+  \cventry{2022--2024}{Weekly Working Group on Wild Dynamical Systems}{Co-organizer}{IMJ-PRG, Sorbonne Universit\'e}{}{}
+
+  \cventry{11 Sep.--15 Dec. 2023}{French--Japanese Workshop on Real and Complex Dynamics}{Local organizer}{IMJ-PRG, Sorbonne Universit\'e}{}{}
+
+  \section{Teaching}
+  \cvitem{Autumn 2026}{Co-lecturer and course developer for dynamical systems for PhD students in other disciplines, with Alessandra Nardi (ISTA)}
+  \cvitem{Spring 2021}{Exercise-session instructor for first-year undergraduate mathematics, Jussieu}
+
+
+  \section{Research Internships}
+
+  \cventry{Nov. 2020--Jun. 2021}{Renormalization of Analytic Maps Close to the Identity}{Supervisor: D. Turaev}{Imperial College London (remote)}{}{}
+
+  \cventry{Apr.--Aug. 2019}{Study of Generative Neural Networks (VAE, $\beta$-VAE, GANs, InfoGANs)}{Supervisors: B. Taetz and D. Stricker}{Technical University of Kaiserslautern, Germany}{}{}
+
+  \cventry{Feb.--Jul. 2018}{Modeling Body Movements Using Graph Signals}{Supervisor: A. Kalogeratos}{Centre for Mathematics and Their Applications, Cachan, France}{}{}
+
+  \section{Languages}
+
+  \cvitemwithcomment{French}{Native language}{}
+  \cvitemwithcomment{English}{Cambridge Advanced English (C1 level)}{}
+
+  \section{Computer Skills}
+
+  \cvitemwithcomment{Office Software}{Advanced proficiency}{}
+  \cvitemwithcomment{LaTeX}{Advanced proficiency}{}
+  \cvitemwithcomment{Python}{Basic knowledge}{}
+  \cvitemwithcomment{Shadertoy}{Basic knowledge}{}
+
+  \section{Interests}
+
+  \cvitem{Sports}{Climbing, hiking, cycling}
+  \cvitem{Arts}{Music production, percussion}
+  \end{document}

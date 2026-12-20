@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Mathieu Helfter · Mathematics</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="fern-favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="assets/scripts/site.js" defer></script>
+</head>
+<body>
+<div id="mh-mathematics" lang="en" aria-label="Mathieu Helfter’s mathematics website" data-fr-aria-label="Site de mathématiques de Mathieu Helfter">
+  <div class="mh-sheet">
+    <header class="mh-mast">
+      <div class="mh-identity">
+        <button id="mh-appearance" type="button" aria-label="Switch appearance" data-fr-aria-label="Changer de thème">
+          <span class="mh-moon" aria-hidden="true"><i data-lucide="moon"></i><span>☾</span></span>
+          <span class="mh-sun" aria-hidden="true"><i data-lucide="sun"></i><span>☼</span></span>
+        </button>
+        <a class="mh-word" href="#home" data-go="home" aria-label="Mathieu Helfter, home" data-fr-aria-label="Mathieu Helfter, accueil">
+          <img id="mh-fern" src="assets/images/fractal-fern.png" hidden alt="">
+          <canvas id="mh-seal" aria-hidden="true"></canvas>
+          <span id="mh-imprint" data-fr="Mathématiques">Mathematics</span>
+        </a>
+      </div>
+      <nav class="mh-nav" aria-label="Main pages" data-fr-aria-label="Navigation principale">
+        <a href="#home" data-go="home" aria-current="page" data-fr="Accueil">Welcome</a>
+        <a href="#research" data-go="research" data-fr="Recherche">Research</a>
+        <a href="#teaching" data-go="teaching" data-fr="Enseignement">Teaching</a>
+        <a href="#seminars" data-go="seminars" data-fr="Séminaires">Seminars</a>
+        <a href="#contact" data-go="contact">Contact</a>
+      </nav>
+      <div id="mh-language" role="group" aria-label="Language" data-fr-aria-label="Langue">
+        <button type="button" lang="fr" aria-label="Français" aria-pressed="false">FR</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" lang="en" aria-label="English" aria-pressed="true">EN</button>
+      </div>
+    </header>
+    <main>
+      <section id="mh-home" data-sheet="home" class="mh-page" aria-labelledby="mh-name">
+        <div class="mh-intro">
+          <div class="mh-namebox">
+            <h1 id="mh-name">Mathieu <span>Helfter</span></h1>
+            <p class="mh-position" data-fr="Postdoctorant ">Postdoctoral researcher <span>·</span> <b>ISTA</b></p>
+          </div>
+          <img id="mh-photo" src="pp_mh.jpg" width="1458" height="1600" alt="Mathieu Helfter">
+          <div class="mh-about">
+            <p data-fr="Je suis mathématicien français. Depuis octobre 2024, je suis postdoctorant à l’Institute of Science and Technology Austria (ISTA), où je travaille avec Vadim Kaloshin. J’ai auparavant soutenu ma thèse sous la direction de Pierre Berger.">I am a French mathematician. Since October 2024, I have been a postdoctoral researcher at the Institute of Science and Technology Austria (ISTA), working with Vadim Kaloshin. Before that, I defended my PhD under the supervision of Pierre Berger.</p>
+            <p data-fr="Mes travaux de | concernent les | et la |. Je m’intéresse particulièrement à la complexité des systèmes dynamiques, aux questions de rigidité et à la géométrie fractale en dimension infinie.">My <a href="#research" data-go="research" data-fr="recherche">research</a> concerns <em data-fr="systèmes dynamiques">dynamical systems</em> and <em data-fr="géométrie fractale">fractal geometry</em>. I am particularly interested in the complexity of dynamical systems, questions of rigidity, and fractal geometry in infinite dimensions.</p>
+            <div class="mh-quick">
+              <a target="_blank" rel="noopener noreferrer" href="MH_CV_english.pdf" data-fr="CV anglais (PDF) ">English CV (PDF) <span aria-hidden="true">↗</span></a>
+              <a target="_blank" rel="noopener noreferrer" href="MH_CV_francais.pdf" lang="fr">CV français (PDF) <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+        <section class="mh-learn">
+          <h2 class="mh-label" data-fr="Mathématiques interactives">Interactive mathematics</h2>
+          <div class="mh-exhibit">
+            <a class="mh-feature" href="#standard-map" data-go="standard">
+              <h3 data-fr="L’application standard, les courbes KAM et la fonction | de Mather">The standard map: KAM curves and Mather's <em>β</em>-function</h3>
+              <p class="mh-invite" data-fr="Peut-on deviner les impulsions qui animent un pendule sans jamais le voir bouger ?">Can we guess the impulses that drive a pendulum without ever seeing it move?</p>
+              <span class="mh-forward"><span id="mh-action" data-fr="Explorer">Explore</span> <span aria-hidden="true">→</span></span>
+            </a>
+            <figure class="mh-portrait">
+              <button type="button" id="mh-trace" aria-label="Select an orbit on the phase portrait" aria-describedby="mh-keys" aria-pressed="false" data-fr-aria-label="Choisir une orbite dans le portrait de phase">
+                <canvas id="mh-islands" aria-hidden="true"></canvas>
+                <canvas id="mh-trajectory" aria-hidden="true"></canvas>
+              </button>
+              <figcaption class="mh-legend" id="mh-hint" data-fr="Tracer une orbite">Trace an orbit</figcaption>
+              <span class="mh-sr" id="mh-keys" data-fr="Les flèches déplacent le point de départ. Entrée sélectionne l’orbite. Échap annule la sélection.">Arrow keys move the starting point. Enter selects the orbit. Escape clears the selection.</span>
+              <span class="mh-sr" id="mh-announce" role="status" aria-live="polite"></span>
+            </figure>
+          </div>
+        </section>
+        <section class="mh-reading">
+          <div>
+            <h2 class="mh-label" data-fr="Vulgarisation">Science outreach</h2>
+            <h3 class="mh-title-link" lang="fr"><a target="_blank" rel="noopener noreferrer" href="https://www.insmi.cnrs.fr/fr/cnrsinfo/pres-dune-dynamique-stagnante-avec-le-temps-et-une-loupe-tout-peut-arriver">Près d’une dynamique stagnante, avec le temps et une loupe, tout peut arriver <span aria-hidden="true">↗</span></a></h3>
+          </div>
+          <p data-fr="Avec Pierre Berger et Nicolas Gourmelon pour les |.">With Pierre Berger and Nicolas Gourmelon for <em>Lettres de l’INSMI</em> (in French).</p>
+        </section>
+      </section>
+      <section id="mh-research" data-sheet="research" class="mh-page" aria-labelledby="mh-research-heading" hidden>
+        <div class="mh-heading">
+          <h1 id="mh-research-heading" data-fr="Recherche">Research</h1>
+
+        </div>
+        <div id="mh-papers"><section class="mh-paper-group"><h2 data-fr="Prépublications">Preprints</h2><div><article class="mh-paper"><div><h3>Multifractal analysis of Gaussian measures on Hilbert spaces</h3><p class="mh-meta" data-fr="Avec Aihua Fan, Lingmin Liao, Dingkang Ren et Xin Zhang.">With Aihua Fan, Lingmin Liao, Dingkang Ren and Xin Zhang.</p><p class="mh-meta mh-journal">2026.</p></div><div class="mh-sources"><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2612.21115">arXiv</a></div></article>
+<article class="mh-paper"><div><h3>Jet rigidity of Mather's <em>β</em>-function and complexified KAM curves holomorphic in potential for analytic standard maps</h3><p class="mh-meta mh-journal">2026.</p></div><div class="mh-sources"><a href="https://doi.org/10.48550/arXiv.2609.15617" target="_blank" rel="noopener noreferrer">arXiv</a></div></article>
+<article class="mh-paper"><div><h3>Infinite Dimensional Multifractal Analysis of the Wiener measure</h3><p class="mh-meta" data-fr="Avec Aihua Fan.">With Aihua Fan.</p><p class="mh-meta mh-journal">2025.</p></div><div class="mh-sources"><a href="https://arxiv.org/abs/2512.06984" target="_blank" rel="noopener noreferrer">arXiv</a></div></article></div></section>
+<section class="mh-paper-group"><h2>Publications</h2><div><article class="mh-paper"><div><h3>Sets with arbitrary Hausdorff and packing scales in infinite dimensional Banach spaces</h3><p class="mh-meta mh-journal"><em>Journal of Fractal Geometry</em>, 2025.</p></div><div class="mh-sources"><a href="https://ems.press/journals/jfg/articles/14299261" target="_blank" rel="noopener noreferrer">DOI</a>
+            <a href="https://arxiv.org/abs/2502.09643" target="_blank" rel="noopener noreferrer">arXiv</a></div></article>
+<article class="mh-paper"><div><h3>Scales</h3><p class="mh-meta mh-journal"><em>Mathematische Zeitschrift</em>, 2025.</p></div><div class="mh-sources"><a href="https://doi.org/10.1007/s00209-025-03719-5" target="_blank" rel="noopener noreferrer">DOI</a>
+            <a href="https://arxiv.org/abs/2206.05231" target="_blank" rel="noopener noreferrer">arXiv</a></div></article>
+<article class="mh-paper"><div><h3>Every diffeomorphism is a total renormalization of a close to identity map</h3><p class="mh-meta" data-fr="Avec Pierre Berger et Nicolaz Gourmelon.">With Pierre Berger and Nicolaz Gourmelon.</p><p class="mh-meta mh-journal"><em>Inventiones mathematicae</em>, 2024.</p></div><div class="mh-sources"><a href="https://doi.org/10.1007/s00222-024-01305-w" target="_blank" rel="noopener noreferrer">DOI</a>
+            <a href="https://arxiv.org/abs/2210.09064" target="_blank" rel="noopener noreferrer">arXiv</a></div></article></div></section></div>
+      </section>
+      <section id="mh-teaching" data-sheet="teaching" class="mh-page" aria-labelledby="mh-courses-heading" hidden>
+        <div class="mh-heading">
+          <h1 id="mh-courses-heading" data-fr="Enseignement">Teaching</h1>
+        </div>
+<article class="mh-course"><h2 data-fr="Introduction aux systèmes dynamiques pour doctorants et prédoctorants">Introduction to dynamical systems for doctoral and predoctoral students</h2><p class="mh-meta" data-fr="| · Cours conçu et donné avec Alessandra Nardi · ISTA."><em data-fr="Automne 2026">Autumn 2026</em> · Co-lecturer and course developer with Alessandra Nardi · ISTA.</p></article>
+<article class="mh-course"><h2 data-fr="Mathématiques en première année de licence">First-year undergraduate mathematics</h2><p class="mh-meta" data-fr="| · Chargé de travaux dirigés · Jussieu."><em data-fr="Printemps 2021">Spring 2021</em> · Exercise-session instructor · Jussieu.</p></article>
+      </section>
+      <section id="mh-seminars" data-sheet="seminars" class="mh-page" aria-labelledby="mh-events-heading" hidden>
+        <div class="mh-heading">
+          <h1 id="mh-events-heading" data-fr="Séminaires ">Seminars <em data-fr="et exposés">and talks</em></h1>
+          <div class="mh-choices" id="mh-event-types" role="group" aria-label="Event type" data-fr-aria-label="Type d’événement">
+            <button type="button" data-kind="talks" aria-pressed="true" data-fr="Exposés">Talks</button>
+            <button type="button" data-kind="organisation" aria-pressed="false" data-fr="Organisation scientifique">Scientific organisation</button>
+          </div>
+        </div>
+        <div class="mh-archive">
+          <div class="mh-years" role="group" aria-label="Year of talk" data-fr-aria-label="Année de l’exposé"><button type="button" data-year="2027">2027</button><button type="button" data-year="2026">2026</button><button type="button" data-year="2025">2025</button><button type="button" data-year="2024">2024</button><button type="button" data-year="2023">2023</button><button type="button" data-year="2022">2022</button><button type="button" data-year="2021">2021</button></div>
+          <div id="mh-events"><article class="mh-event" data-group="organisation"><h2>DynamIST Summer School 2027</h2><p class="mh-meta" data-fr="| · Coorganisateur."><span class="mh-event-date" data-fr="mai 2027">May 2027</span> · Co-organiser.</p></article>
+<article class="mh-event" data-group="2027"><h2>Séminaire Géométrie et applications</h2><p class="mh-meta"><span class="mh-event-date" data-fr="8 février">8 February</span> · IRMA, Université de Strasbourg, France.</p></article>
+<article class="mh-event" data-group="2027"><h2>Séminaire de Topologie, Géométrie et Algèbre</h2><p class="mh-meta"><span class="mh-event-date" data-fr="21 janvier">21 January</span> · Laboratoire Jean Leray, Université de Nantes, France.</p></article>
+<article class="mh-event" data-group="2027"><h2>Séminaire équipe GDAC</h2><p class="mh-meta"><span class="mh-event-date" data-fr="8 janvier">8 January</span> · Institut de Mathématiques de Marseille, France.</p></article>
+<article class="mh-event" data-group="2026"><h2>Dynamical Systems and Applications</h2><p class="mh-meta" data-fr="| · Universitat de Barcelona, Espagne."><span class="mh-event-date" data-fr="18 novembre">18 November</span> · Universitat de Barcelona, Spain.</p></article>
+<article class="mh-event" data-group="2026"><h2>Fields-CNAM Nonlinear Days 2026</h2><p class="mh-meta"><span class="mh-event-date" data-fr="14–18 septembre">14-18 September</span> · Fields Institute, Toronto, Canada.</p></article>
+<article class="mh-event" data-group="2026"><h2>New Directions in Thermodynamic Formalism</h2><p class="mh-meta" data-fr="| · CIRM, Marseille, France. Exposé éclair."><span class="mh-event-date" data-fr="17 juin">17 June</span> · CIRM, Marseille, France. Lightning talk.</p></article>
+<article class="mh-event" data-group="2026"><h2>Fractals and Related Fields 5</h2><p class="mh-meta"><span class="mh-event-date" data-fr="8 juin">8 June</span> · Porquerolles, France.</p></article>
+<article class="mh-event" data-group="2026"><h2>Real and Complex Wild Dynamics</h2><p class="mh-meta" data-fr="| · UiT The Arctic University of Norway, Tromsø, Norvège."><span class="mh-event-date" data-fr="18–22 mai">18-22 May</span> · UiT The Arctic University of Norway, Tromsø, Norway.</p></article>
+<article class="mh-event" data-group="2026"><h2>Budapest-Vienna Dynamics Seminar (BudWiser)</h2><p class="mh-meta"><span class="mh-event-date" data-fr="17 avril">17 April</span> · Budapest-Vienna Dynamics Seminar.</p></article>
+<article class="mh-event" data-group="2026"><h2>Internal Dynamics Seminar</h2><p class="mh-meta" data-fr="| · ISTA, Autriche."><span class="mh-event-date" data-fr="8 avril">8 April</span> · ISTA, Austria.</p></article>
+<article class="mh-event" data-group="2026"><h2>Séminaire de l'équipe SD</h2><p class="mh-meta"><span class="mh-event-date" data-fr="4 février">4 February</span> · Université Paris XIII, France.</p></article>
+<article class="mh-event" data-group="2026"><h2>MathPhys Analysis Seminar</h2><p class="mh-meta" data-fr="| · ISTA, Autriche."><span class="mh-event-date" data-fr="13 janvier">13 January</span> · ISTA, Austria.</p></article>
+<article class="mh-event" data-group="2026"><h2>Wild Dynamics Working Group</h2><p class="mh-meta"><span class="mh-event-date" data-fr="6 janvier">6 January</span> · IMJ-PRG, Sorbonne Université, France.</p></article>
+<article class="mh-event" data-group="2026"><h2>Ergodic Theory and Dynamical Systems Working Group</h2><p class="mh-meta" data-fr="| · Laboratoire de mathématiques d’Orsay, France."><span class="mh-event-date" data-fr="5 janvier">5 January</span> · Laboratory of Mathematics of Orsay, France.</p></article>
+<article class="mh-event" data-group="2025"><h2>BudWiser</h2><p class="mh-meta" data-fr="| · ISTA, Klosterneuburg, Autriche."><span class="mh-event-date" data-fr="17 octobre 2025">17 October 2025</span> · ISTA, Klosterneuburg, Austria.</p></article>
+<article class="mh-event" data-group="2025"><h2>Seminar at Wuhan University</h2><p class="mh-meta" data-fr="| · Wuhan University, Chine."><span class="mh-event-date" data-fr="10 avril 2025">10 April 2025</span> · Wuhan University, China.</p></article>
+<article class="mh-event" data-group="2024"><h2>Wild Dynamical Systems Working Group</h2><p class="mh-meta"><span class="mh-event-date" data-fr="17 décembre 2024">17 December 2024</span> · IMJ-PRG, Sorbonne Université, France.</p></article>
+<article class="mh-event" data-group="2024"><h2>Dynamical Systems Seminar</h2><p class="mh-meta"><span class="mh-event-date" data-fr="13 décembre 2024">13 December 2024</span> · IMJ-PRG, Sorbonne Université, France.</p></article>
+<article class="mh-event" data-group="2024"><h2>Workshop on Dynamical Systems and Related Topics</h2><p class="mh-meta" data-fr="| · Penn State University, États-Unis."><span class="mh-event-date" data-fr="13–17 novembre 2024">13-17 November 2024</span> · Penn State University, United States.</p></article>
+<article class="mh-event" data-group="2024"><h2>Maryland Dynamics Seminar</h2><p class="mh-meta" data-fr="| · University of Maryland, États-Unis."><span class="mh-event-date" data-fr="7 novembre 2024">7 November 2024</span> · University of Maryland, United States.</p></article>
+<article class="mh-event" data-group="2024"><h2 data-fr="Soutenance de thèse">PhD defence</h2><p class="mh-meta"><span class="mh-event-date" data-fr="7 octobre 2024">7 October 2024</span> · IMJ-PRG, Sorbonne Université, France.</p></article>
+<article class="mh-event" data-group="2024"><h2>Equadiff 2024</h2><p class="mh-meta" data-fr="| · Karlstad University, Suède."><span class="mh-event-date" data-fr="10–14 juin 2024">10-14 June 2024</span> · Karlstad University, Sweden.</p></article>
+<article class="mh-event" data-group="2024"><h2>DynamIST Seminar</h2><p class="mh-meta" data-fr="| · ISTA, Autriche."><span class="mh-event-date" data-fr="27 février 2024">27 February 2024</span> · ISTA, Austria.</p></article>
+<article class="mh-event" data-group="2024"><h2>BudWiser</h2><p class="mh-meta" data-fr="| · Budapest University of Technology and Economics, Hongrie."><span class="mh-event-date" data-fr="23 février 2024">23 February 2024</span> · Budapest University of Technology and Economics, Hungary.</p></article>
+<article class="mh-event" data-group="2023"><h2>Lyapunov Exponents and Smooth Ergodic Theory</h2><p class="mh-meta" data-fr="| · Paraty-RJ, Brésil."><span class="mh-event-date" data-fr="27 novembre–1er décembre 2023">27 November-1 December 2023</span> · Paraty-RJ, Brazil.</p></article>
+<article class="mh-event" data-group="2023"><h2>French-Japanese Workshop on Real and Complex Hénon Maps</h2><p class="mh-meta" data-fr="| · Kyoto University, Japon."><span class="mh-event-date" data-fr="26–31 mars 2023">26-31 March 2023</span> · Kyoto University, Japan.</p></article>
+<article class="mh-event" data-group="2022"><h2>Focused Research Group: Computability and Complexity of Statistical Behaviour of Dynamical Systems</h2><p class="mh-meta"><span class="mh-event-date" data-fr="12–20 mars 2022">12-20 March 2022</span> · BIRS, Banff, Canada.</p></article>
+<article class="mh-event" data-group="2021"><h2>2nd Workshop on Wild Dynamical Systems</h2><p class="mh-meta" data-fr="| · São Miguel, Açores, Portugal."><span class="mh-event-date" data-fr="6–10 septembre 2021">6-10 September 2021</span> · São Miguel, Azores, Portugal.</p></article>
+<article class="mh-event" data-group="organisation"><h2>DynamIST Summer School 2026</h2><p class="mh-meta" data-fr="| · Coorganisateur · Strobl, Autriche."><span class="mh-event-date" data-fr="septembre 2026">September 2026</span> · Co-organiser · Strobl, Austria.</p></article>
+<article class="mh-event" data-group="organisation"><h2>DynamIST Summer School 2025</h2><p class="mh-meta" data-fr="| · Coorganisateur · Strobl, Autriche."><span class="mh-event-date" data-fr="septembre 2025">September 2025</span> · Co-organiser · Strobl, Austria.</p></article>
+<article class="mh-event" data-group="organisation"><h2>DynamIST Weekly Seminar</h2><p class="mh-meta" data-fr="| · Coorganisateur · ISTA, Klosterneuburg, Autriche."><span class="mh-event-date" data-fr="Depuis 2024">2024-present</span> · Co-organiser · ISTA, Klosterneuburg, Austria.</p></article>
+<article class="mh-event" data-group="organisation"><h2>Weekly Working Group on Wild Dynamical Systems</h2><p class="mh-meta" data-fr="| · Coorganisateur · IMJ-PRG, Sorbonne Université."><span class="mh-event-date" data-fr="2022–2024">2022-2024</span> · Co-organiser · IMJ-PRG, Sorbonne Université.</p></article>
+<article class="mh-event" data-group="organisation"><h2>French-Japanese Workshop on Real and Complex Dynamics</h2><p class="mh-meta" data-fr="| · Organisateur local · IMJ-PRG, Sorbonne Université."><span class="mh-event-date" data-fr="11 septembre–15 décembre 2023">11 September-15 December 2023</span> · Local organiser · IMJ-PRG, Sorbonne Université.</p></article></div>
+        </div>
+      </section>
+      <section id="mh-contact" data-sheet="contact" class="mh-page" aria-labelledby="mh-contact-heading" hidden>
+        <div class="mh-heading">
+          <h1 id="mh-contact-heading">Contact</h1>
+        </div>
+        <div class="mh-letter">
+          <div>
+            <a class="mh-mail" href="mailto:mathieu.helfter@ist.ac.at">mathieu.helfter "at" ist.ac.at</a>
+            <address data-fr="|||Autriche">Institute of Science and Technology Austria (ISTA)<br>Am Campus 1<br>3400 Klosterneuburg<br>Austria</address>
+          </div>
+          <div class="mh-contact-aside">
+            <h2 class="mh-sr">Curriculum vitae</h2>
+            <div class="mh-links"><a target="_blank" rel="noopener noreferrer" href="MH_CV_english.pdf" data-fr="CV anglais (PDF) ">English CV (PDF) <span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener noreferrer" href="MH_CV_francais.pdf" lang="fr">CV français (PDF) <span aria-hidden="true">↗</span></a></div>
+            <h2 class="mh-sr" data-fr="Profils de recherche">Research profiles</h2>
+            <div class="mh-links"><a target="_blank" rel="noopener noreferrer" href="https://scholar.google.com/citations?user=J4V-EhoAAAAJ&amp;hl=en">Google Scholar <span aria-hidden="true">↗</span></a><a target="_blank" rel="noopener noreferrer" href="https://www.researchgate.net/profile/Mathieu-Helfter">ResearchGate <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </div>
+      </section>
+      <section id="mh-standard" data-sheet="standard" aria-label="Interactive standard map" hidden data-fr-aria-label="L’application standard, module interactif">
+<div id="kicked-view" aria-label="The standard map and its inverse problem" data-fr-aria-label="L’application standard et son problème inverse">
+  <!-- Développé avec l’aide de Codex / Developed with the help of Codex -->
+  <header>
+    <div class="byline" data-fr="|L’application standard "><canvas id="kp-seal" aria-hidden="true"></canvas>The standard map <span>Mathieu Helfter</span></div>
+    <nav aria-label="Experiment" data-fr-aria-label="Expérience">
+      <button type="button" data-view="1" data-fr="| Pendule"><i>I</i> Pendulum</button>
+      <button type="button" data-view="2" data-fr="| Fonction β"><i>II</i> β-function</button>
+      <button type="button" data-view="3" aria-current="page" data-fr="| Petit jeu sur le « problème inverse »"><i>III</i> A little game about the “inverse problem”</button>
+    </nav>
+  </header>
+  <details id="kp-rules" hidden open>
+    <summary data-fr="Règle du jeu">Rules of the game</summary>
+    <div class="kp-prose">
+      <p data-fr="On propose le petit jeu suivant avec 5 niveaux de difficulté croissante. Le but est de retrouver le potentiel de référence (vert) en modifiant le potentiel actif (rose). On se restreint ici à des potentiels pairs vérifiant ">Here is a little game with five levels of increasing difficulty. The aim is to recover the reference potential (green) by adjusting the active potential (pink). The game is restricted to even potentials satisfying <var>V</var>(0) = 0.</p>
+      <p data-fr="Pour retrouver le potentiel, on pourra s’aider du graphe de ||₀ ainsi que du portrait de phase.">The graph of <var>β</var> − <var>β</var>₀ and the phase portrait provide clues to the shape of the reference potential.</p>
+      <p data-fr="Une petite marge d’erreur est tolérée.">A small margin of error is allowed.</p>
+    </div>
+  </details>
+  <div class="heading">
+    <div><h1 id="kp-title" data-fr="Du pendule à l’application standard">From the pendulum to the standard map</h1>
+    <div id="kp-level" hidden>
+      <span id="kp-level-label" aria-live="polite"></span>
+      <output id="kp-gap" aria-live="off">
+        <span id="kp-medal" aria-hidden="true">✓</span>
+        <span id="kp-verdict"></span>
+      </output>
+      <span id="kp-status" class="sr-only" aria-live="polite"></span>
+      <span id="kp-steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    </div>
+    <p id="kp-intro"></p></div>
+    <div id="kp-inspector">
+      <button id="kp-readings" type="button" aria-expanded="false" aria-controls="kp-equation">
+        <span id="kp-speed"></span>
+      </button>
+      <div id="kp-paths" role="group" aria-label="Compare orbits" data-fr-aria-label="Comparer les orbites">
+        <button type="button" id="kp-best" data-fr="|Orbite minimisante"><i aria-hidden="true"></i>Minimizing orbit</button>
+        <button type="button" id="kp-other" data-fr="|Orbite maximisante "><i aria-hidden="true"></i>Maximizing orbit <span data-fr="(si distincte)">(if different)</span></button>
+      </div>
+    </div>
+    <div id="kp-equation" hidden aria-label="Values relative to free motion" data-fr-aria-label="Écarts par rapport au mouvement libre">
+      <div id="kp-eval"></div>
+      <div id="kp-excess"></div>
+      <div id="kp-interpret" aria-live="polite"></div>
+    </div>
+  </div>
+  <div id="kp-pair">
+    <figure id="kp-swing">
+      <canvas id="kp-bob" role="img"></canvas>
+    </figure>
+    <figure id="kp-editor">
+      <div class="cap">
+        <h2 id="kp-vtitle" data-fr="Dessiner le potentiel">Draw the potential</h2>
+        <div id="kp-draw-info">
+          <button type="button" id="kp-info-button" aria-label="Drawing controls" aria-expanded="false" aria-controls="kp-draw-commands" aria-describedby="kp-draw-commands" data-fr-aria-label="Commandes de dessin"></button>
+          <dl id="kp-draw-commands" hidden></dl>
+        </div>
+        <div id="kp-puzzle" hidden>
+          <button type="button" id="kp-return" aria-controls="kp-wave kp-intro" aria-pressed="false" data-fr="Indice">Hint</button>
+          <button id="kp-advance" type="button" disabled data-fr="Niveau suivant →">Next level →</button>
+        </div>
+        <div id="kp-key" role="group" aria-label="Choose a potential to edit" data-fr-aria-label="Choisir le potentiel à modifier">
+          <button type="button" class="reference" id="kp-edit-ref" aria-pressed="false" aria-label="Edit Reference potential" aria-controls="kp-wave kp-plot kp-live" data-fr-aria-label="Modifier le potentiel de référence" data-fr="|Référence"><i aria-hidden="true"></i>Reference</button>
+          <button type="button" class="active" id="kp-edit-active" aria-pressed="true" aria-label="Edit Active potential" aria-controls="kp-wave kp-plot kp-live" data-fr-aria-label="Modifier le potentiel actif" data-fr="|Actif"><i aria-hidden="true"></i>Active</button>
+          <span class="reference" data-fr="|Référence"><i aria-hidden="true"></i>Reference</span>
+          <span class="active" data-fr="|Actif"><i aria-hidden="true"></i>Active</span>
+        </div>
+        <select id="kp-preset" aria-label="Potential preset" aria-controls="kp-wave kp-bob kp-live kp-plot" data-fr-aria-label="Choix du potentiel">
+          <option value="zero" data-fr="Potentiel nul">Zero potential</option>
+          <option value="gravity" selected data-fr="Gravité">Gravity</option>
+          <option value="two-wells" data-fr="Suris · Deux puits">Suris · Two wells</option>
+          <option value="asymmetry" data-fr="Suris · Asymétrie">Suris · Asymmetry</option>
+          <option value="plateaus" data-fr="Suris · Plateaux">Suris · Plateaus</option>
+          <option value="six-wells" data-fr="Suris · Six puits">Suris · Six wells</option>
+          <option value="custom" hidden disabled data-fr="Dessin libre">Custom</option>
+        </select>
+      </div>
+      <div id="kp-field">
+        <canvas id="kp-wave" role="img" aria-label="Potential editor" aria-describedby="kp-envelope-help" data-fr-aria-label="Éditeur de potentiel"></canvas>
+        <span class="sr-only" id="kp-envelope-help"></span>
+        <div id="kp-envelope"></div>
+        <canvas id="kp-celebrate" aria-hidden="true" hidden></canvas>
+      </div>
+    </figure>
+    <figure id="kp-result">
+      <div class="cap" id="kp-beta-head">
+        <div id="kp-quantities" role="group" aria-label="Graph to display" data-fr-aria-label="Graphe à afficher">
+          <button type="button" id="kp-cost" aria-pressed="true" aria-label="Beta minus beta zero" aria-controls="kp-plot" aria-keyshortcuts="ArrowLeft ArrowRight Escape" data-fr-aria-label="Bêta moins bêta zéro"><b>β − β₀</b></button>
+          <button type="button" id="kp-slope" aria-pressed="false" aria-label="Derivative of beta minus derivative of beta zero" aria-controls="kp-plot" aria-keyshortcuts="ArrowLeft ArrowRight Escape" data-fr-aria-label="Dérivée de bêta moins dérivée de bêta zéro"><b>β′ − β₀′</b></button>
+        </div>
+        <div id="kp-beta-zoom" role="group" aria-label="Beta graph zoom up to 64×. Arrow keys pan. Press 0 or double-click the plot to reset." data-fr-aria-label="Zoom sur le graphe de bêta jusqu’à 64×. Les flèches déplacent la vue. La touche 0 ou un double-clic sur le graphe rétablit la vue initiale.">
+          <button type="button" id="kp-beta-minus" aria-label="Zoom out on the beta graph" aria-controls="kp-plot" data-fr-aria-label="Faire un zoom arrière sur le graphe de bêta">−</button>
+          <button type="button" id="kp-beta-fit" aria-label="Reset beta graph zoom" aria-controls="kp-plot" data-fr-aria-label="Rétablir la vue initiale du graphe de bêta"><span id="kp-beta-factor">1×</span></button>
+          <button type="button" id="kp-beta-plus" aria-label="Zoom in on the beta graph" aria-controls="kp-plot" data-fr-aria-label="Faire un zoom avant sur le graphe de bêta">+</button>
+        </div>
+        <span class="sr-only" aria-live="polite" id="kp-beta-status"></span>
+      </div>
+      <canvas id="kp-plot" role="img"></canvas>
+    </figure>
+    <figure class="game-view" id="kp-superposition">
+      <div class="cap"><h2 data-fr="Portrait de phase">Phase portrait</h2></div>
+      <canvas id="kp-game-phase" role="img"></canvas>
+    </figure>
+    <figure class="game-view" id="kp-actions-graph">
+      <div class="cap"><h2>β − β₀</h2></div>
+      <canvas id="kp-game-beta" role="img"></canvas>
+    </figure>
+    <figure id="kp-phases">
+      <div class="cap">
+        <h2 data-fr="Portrait de phase">Phase portrait</h2>
+        <div id="kp-zoom" role="group" aria-label="Phase portrait zoom up to 1024×. Arrow keys pan. Press 0 or double-click the portrait to reset." data-fr-aria-label="Zoom sur le portrait de phase jusqu’à 1 024×. Les flèches déplacent la vue. La touche 0 ou un double-clic sur le portrait rétablit la vue initiale.">
+          <button type="button" id="kp-minus" aria-label="Zoom out" aria-controls="kp-live" data-fr-aria-label="Zoom arrière">−</button>
+          <output id="kp-factor" aria-label="Magnification" data-fr-aria-label="Grossissement">1×</output>
+          <button type="button" id="kp-plus" aria-label="Zoom in" aria-controls="kp-live" data-fr-aria-label="Zoom avant">+</button>
+          <button type="button" id="kp-fit" aria-label="Reset zoom" aria-controls="kp-live" hidden data-fr-aria-label="Vue 1×" data-fr="Vue 1×">Reset zoom</button>
+        </div>
+      </div>
+      <div id="kp-stage">
+        <canvas id="kp-live" role="img" aria-label="Phase portrait. Angular position is on the horizontal axis and velocity on the vertical axis." data-fr-aria-label="Portrait de phase. La position angulaire est en abscisse et la vitesse en ordonnée."></canvas>
+        <button id="kp-handle" type="button" aria-label="Starting point. Arrow keys move the point." aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown" hidden data-fr-aria-label="Point de départ. Déplacement avec les flèches."></button>
+      </div>
+      <div class="portrait-foot">
+        <p class="hint" id="kp-phase-hint"></p>
+        <button id="kp-locate" class="plain" type="button" hidden data-fr="Montrer le départ">Show start</button>
+        <button id="kp-trace" class="plain" type="button" hidden data-fr="Effacer">Clear</button>
+      </div>
+    </figure>
+    <div id="kp-tools">
+      <div id="kp-actions">
+        <button id="kp-play" class="solid" type="button" data-fr="Lecture">Play</button>
+      </div>
+      <div id="kp-coordinates">
+        <div><span id="kp-x-label" data-fr="Position angulaire ">Angular position <var>x</var></span><output id="kp-xnum" aria-labelledby="kp-x-label" aria-live="off"></output></div>
+        <div><span id="kp-y-label" data-fr="Vitesse relative ">Relative velocity <var>y</var></span><output id="kp-ynum" aria-labelledby="kp-y-label" aria-live="off"></output></div>
+      </div>
+    </div>
+  </div>
+  <div id="kp-comparison">
+    <button type="button" id="kp-cycle" class="solid" aria-controls="kp-sweep kp-live kp-wave kp-plot" data-fr="Animer">Animate</button>
+    <div class="amount">
+      <label id="kp-origin" class="reference" for="kp-sweep" data-fr="Référence">Reference</label>
+      <input id="kp-sweep" aria-label="Deformation of Active from Reference" type="range" min="0" max="100" step="1" value="100" data-fr-aria-label="Déformation du potentiel de référence vers le potentiel actif">
+      <label id="kp-end" class="active" for="kp-sweep" data-fr="Actif">Active</label>
+    </div>
+  </div>
+  <div id="kp-extra">
+    <button type="button" class="plain" id="kp-undo" hidden data-fr="Annuler">Undo</button>
+    <button type="button" class="plain" id="kp-example" hidden data-fr="Rétablir l’exemple">Restore example</button>
+  </div>
+  <details id="kp-notes" class="kp-notes" open>
+    <summary id="kp-summary" data-fr="Explications">Explanation</summary>
+    <div class="kp-prose">
+        <p data-fr="On observe en temps discret le mouvement d’un pendule soumis à un potentiel périodique |. Dans le portrait de phase, chaque point a pour abscisse la position angulaire | et pour ordonnée la vitesse relative | du pendule juste avant une impulsion.">The motion of a pendulum subject to a periodic potential <var>V</var> is observed at discrete times. Each point in the phase portrait records the pendulum’s angular position <var>x</var> on the horizontal axis and its relative velocity <var>y</var> on the vertical axis, just before a kick.</p>
+        <p data-fr="À chaque unité de temps, le pendule reçoit une impulsion égale à la dérivée ||) du potentiel. Il conserve alors sa nouvelle vitesse | jusqu’à l’impulsion suivante. L’| fait passer d’un point de l’orbite au suivant selon la règle">Every unit of time, the pendulum receives a kick equal to the derivative <var>V′</var>(<var>x</var>) of the potential. It keeps its new velocity <var>y′</var> until the next kick. The <em data-fr="application standard">standard map</em> takes each point of the orbit to the next according to the rule</p>
+        <div class="kp-formula" aria-label="The standard map" data-fr-aria-label="L’application standard">
+          <math><mi>y</mi><mo>′</mo><mo>=</mo><mi>y</mi><mo>+</mo><mi>V</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo><mo>,</mo></math>
+          <math><mi>x</mi><mo>′</mo><mo>=</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo>′</mo><mspace width=".35em"/><mo>(</mo><mi mathvariant="normal">mod</mi><mspace width=".25em"/><mn>1</mn><mo>)</mo><mo>.</mo></math>
+        </div>
+        <p data-fr="Avec le potentiel par défaut, les impulsions imitent la gravité. Pour | = 0, le pendule se comporte comme en apesanteur. En l’absence d’impulsions, sa vitesse angulaire reste constante. Chaque orbite est donc contenue dans une droite horizontale. Pour de petites perturbations suffisamment régulières, la plupart de ces droites persistent sous forme de courbes invariantes appelées ">With the default potential, the kicks mimic gravity. For <var>V</var> = 0, the pendulum behaves as it would in zero gravity. With no kicks, its angular velocity remains constant, so each orbit lies on a horizontal line. Under small, sufficiently smooth perturbations, most of these lines persist as invariant curves called <em data-fr="courbes KAM">KAM curves</em>.</p>
+        <p data-fr="À chaque trajectoire est associée une sorte d’énergie, appelée |. Pour une vitesse moyenne de rotation donnée, quelle est la plus petite action moyenne possible ?">Each trajectory has a kind of energy called its <em>action</em>. For a given average angular velocity, what is the least possible average action?</p>
+        <button type="button" id="kp-go-beta" class="kp-next-section" aria-label="Go to II, β-function" data-fr-aria-label="Aller à la partie II, Fonction β"><span data-fr="II — Fonction β">II — β-function</span> →</button>
+    </div>
+  </details>
+  <details id="kp-beta-notes" class="kp-notes" hidden open>
+    <summary data-fr="Explications">Explanation</summary>
+    <div class="kp-prose">
+        <p data-fr="La vitesse moyenne de rotation, ou |, se calcule à partir de la position angulaire | dans le relevé (sans réduction modulo 1). Si | désigne la position angulaire à l’instant |, le nombre de rotation de l’orbite, lorsqu’il existe, est donné par">The average angular velocity, or <em data-fr="nombre de rotation">rotation number</em>, is computed using the angular position <var>x</var> in the lift (without reducing it modulo 1). If <var>x<sub>n</sub></var> denotes the angular position at time <var>n</var>, then the rotation number of the orbit, when it exists, is</p>
+        <div class="kp-formula">
+          <math displaystyle="true"><mi>ω</mi><mo>=</mo><munder><mo>lim</mo><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder><mfrac><mrow><msub><mi>x</mi><mi>n</mi></msub><mo>−</mo><msub><mi>x</mi><mn>0</mn></msub></mrow><mi>n</mi></mfrac><mo>.</mo></math>
+        </div>
+        <p data-fr="Entre deux impulsions successives, la vitesse du pendule est constante et vaut |||. L’| associée à ce déplacement vaut">Between successive kicks, the pendulum moves at a constant velocity <var>y′</var> = <var>x′</var> − <var>x</var>. The <em>action</em> associated with this displacement is</p>
+        <div class="kp-formula">
+          <math><msub><mi>L</mi><mi>V</mi></msub><mrow><mo>(</mo><mi>x</mi><mo>,</mo><mi>x</mi><mo>′</mo><mo>)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msup><mrow><mo>(</mo><mi>x</mi><mo>′</mo><mo>−</mo><mi>x</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo><mi>V</mi><mrow><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mo>.</mo></math>
+        </div>
+        <p data-fr="L’| de l’orbite est la limite, lorsqu’elle existe, de l’action des | premières itérations divisée par ">The orbit’s <em data-fr="action moyenne">average action</em> is the limit, when it exists, of the action over the first <var>N</var> iterations divided by <var>N</var>.</p>
+        <p data-fr="Parmi toutes les orbites de nombre de rotation |, la plus petite action moyenne est donnée par la fonction | de Mather en ">Among all orbits with rotation number <var>ω</var>, the least average action is the value of Mather’s <var>β</var>‑function at <var>ω</var>.</p>
+        <div class="kp-formula kp-beta-definition">
+          <math displaystyle="true">
+            <msub><mi>β</mi><mi>V</mi></msub><mrow><mo stretchy="false">(</mo><mi>ω</mi><mo stretchy="false">)</mo></mrow><mo>=</mo>
+          </math>
+          <math displaystyle="true">
+            <munder><mo>min</mo><mrow><mi mathvariant="normal">rot</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>ω</mi></mrow></munder>
+            <munder><mo>lim</mo><mrow><mi>N</mi><mo>→</mo><mi>∞</mi></mrow></munder>
+            <mfrac><mn>1</mn><mi>N</mi></mfrac>
+            <munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>N</mi><mo>−</mo><mn>1</mn></mrow></munderover>
+            <msub><mi>L</mi><mi>V</mi></msub><mrow><mo stretchy="false">(</mo><msub><mi>x</mi><mi>n</mi></msub><mo>,</mo><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo></mrow><mo>.</mo>
+          </math>
+        </div>
+        <p data-fr="Lorsque l’on considère le potentiel nul | = 0, la vitesse est constante et égale à |. Ainsi, |||²/2. Cette parabole est soustraite aux courbes pour mieux faire apparaître l’effet du potentiel.">For the zero potential <var>V</var> = 0, the velocity is constant and equal to <var>ω</var>. Hence <var>β</var>₀(<var>ω</var>) = <var>ω</var>²/2. This parabola is subtracted from the curves to make the effect of the potential easier to see.</p>
+        <p data-fr="Lorsqu’une courbe invariante de nombre de rotation rationnel | disparaît sous l’effet d’une déformation infinitésimale de |, la fonction | peut cesser d’être différentiable en |. Un saut apparent sur le graphe de la dérivée ||₀′ peut signaler un tel point.">When an invariant curve with rational rotation number <var>ω</var> disappears under an infinitesimal deformation of <var>V</var>, the <var>β</var>‑function may cease to be differentiable at <var>ω</var>. An apparent jump in the graph of the derivative <var>β′</var> − <var>β</var>₀′ may signal such a point.</p>
+        <p data-fr="Au cours de la déformation entre le potentiel de référence (vert) et le potentiel actif (rose), le nombre de rotation reste fixe. Parmi les orbites périodiques détectées de même période et de même nombre de rotation, le cercle et le triangle indiquent respectivement la plus petite et la plus grande action moyenne.">As the potential changes between the reference potential (green) and the active potential (pink), the rotation number stays fixed. The circle and triangle mark the lowest and highest average actions found among periodic orbits of the same period and rotation number.</p>
+        <p data-fr="La fonction | ne contient qu’une information très partielle du système. Peut-on cependant retrouver le potentiel à partir du graphe de | ?">The function <var>β</var> provides very limited information about the system. Can the potential nevertheless be recovered from the graph of <var>β</var>?</p>
+        <button type="button" id="kp-go-challenge" class="kp-next-section"><span data-fr="III — Petit jeu sur le « problème inverse »">III — A little game about the “inverse problem”</span> →</button>
+    </div>
+  </details>
+  <details id="kp-kac" class="kp-notes" hidden open>
+    <summary data-fr="Du tambour au pendule">From the drum to the pendulum</summary>
+    <div class="kp-kac-body">
+      <div class="kp-analogy">
+        <div>
+          <p data-fr="En 1966, | pose sa célèbre question « Peut-on entendre la forme d’un tambour ? » Autrement dit, les fréquences propres d’une membrane fixée sur son bord suffisent-elles à en déterminer la forme ? Ces fréquences révèlent de nombreuses propriétés géométriques de la membrane, notamment son aire et son périmètre. Elles permettent par exemple de reconnaître un disque.">In 1966, <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.2307/2313748">Mark Kac</a> famously asked, “Can one hear the shape of a drum?” In other words, do the natural frequencies of a membrane fixed along its edge determine its shape? These frequencies reveal geometric properties of the membrane, including its area and perimeter. They even tell us whether it is a disk.</p>
+          <p data-fr="Pourtant, en 1992, | construisent deux tambours de formes différentes ayant |. La réponse à la question de Kac est cependant positive pour ">Yet in 1992, <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/math/9207215" data-fr="Gordon, Webb et Wolpert">Gordon, Webb and Wolpert</a> constructed two drums of different shapes with <em data-fr="exactement les mêmes fréquences propres">exactly the same natural frequencies</em>. The answer to Kac’s question is nevertheless positive for <a target="_blank" rel="noopener noreferrer" href="https://annals.math.princeton.edu/2009/170-1/p06" data-fr="certaines classes de domaines analytiques symétriques">certain classes of symmetric analytic domains</a>.</p>
+        </div>
+        <table aria-label="Two inverse problems" data-fr-aria-label="Deux problèmes inverses">
+          <thead><tr><td></td><th scope="col" data-fr="Tambour">Drum</th><th scope="col" data-fr="Pendule">Pendulum</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" data-fr="À retrouver">Unknown</th><td data-fr="Domaine ">Domain <var>Ω</var></td><td data-fr="Potentiel ">Potential <var>V</var></td></tr>
+            <tr><th scope="row" data-fr="Donnée">Given</th><td data-fr="Spectre du laplacien de Dirichlet">Spectrum of the Dirichlet Laplacian</td><td data-fr="Fonction | de Mather">Mather’s <var>β</var>‑function</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="kp-inverse">
+        <p data-fr="Pour le pendule, une question analogue se pose. Le potentiel | joue le rôle de la forme du tambour. Pour étudier ce problème inverse, il semble naturel de remplacer le spectre du laplacien par la fonction | de Mather.">An analogous question arises for the pendulum. The potential <var>V</var> plays the role of the drum’s shape. In this inverse problem, Mather’s <var>β</var>‑function seems a natural counterpart to the spectrum of the Laplacian.</p>
+        <p data-fr="La fonction | détermine-t-elle le potentiel à isométrie près ?">Does <var>β</var> determine the potential up to an isometry of the circle?</p>
+        <p data-fr="Une réponse positive, locale et sous certaines hypothèses, est donnée dans ">Under certain assumptions, a local affirmative answer is given in <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.48550/arXiv.2609.15617" data-fr="cet article">this paper</a>.</p>
+      </div>
+    </div>
+  </details>
+  <div class="inkset" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+
+      </section>
+    </main>
+    <div class="mh-inks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</div>
+</body>
+</html>
