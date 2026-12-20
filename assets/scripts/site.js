@@ -688,7 +688,6 @@ const endpoint=()=>editRef?0:100;
 const comparisonDash=()=>puzzle?[6,5]:[.4,5.1];
 let comparisonPotential,focusPotential,comparisonProfile,focusProfile,path=[],count=0,elapsed=0,frame=0,series=false,baseTime=0;
 const playbackHolds=new Set();
-let pauseAtSample=false;
 let cycleFrame=0,animating=false,cyclePaused=false,refine=0,history=[],drawing=null,drag=null;
 let pivot,wBox,scale=.30;
 let puzzle=null;
@@ -712,6 +711,90 @@ function targetGap(attempt=focusProfile,reference=comparisonProfile,level=puzzle
   return {gap:peak,index:index+1};
 }
 
+// The comparison plots have no selectable orbit. Store a crop of each plot in
+// unit coordinates so zooming or panning cannot change a guess or its score.
+function comparisonZoom(id,redraw,max){
+  const el=find(id),points=new Map(),home={z:1,x:0,y:0};
+  let view=home,box,origin,previousTap,owner,pad;
+  function show(next){
+    if(!puzzle||!box)return;
+    view=next;
+    el.style.touchAction=view.z===1?"pan-y":"none";
+    el.dataset.zoom=String(view.z);
+    redraw();
+  }
+  function position(){
+    const [a,b]=points.values();
+    if(!a)return null;
+    const [x,y]=b?[(a[0]+b[0])/2,(a[1]+b[1])/2]:a;
+    const d=b?Math.max(5,Math.hypot(a[0]-b[0],a[1]-b[1])):1;
+    return {x,y,d};
+  }
+  function begin(){
+    origin=points.size?{...position(),view,tap:points.size===1}:null;
+  }
+  function move({x,y,view:v},to,scale){
+    const z=clamp(v.z*scale,1,max),limit=1-1/z;
+    const dx=(x-box.l)/v.z-(to.x-box.l)/z,dy=(y-box.top)/v.z-(to.y-box.top)/z;
+    show(z===1?home:{z,x:clamp(v.x+dx/box.w,0,limit),y:clamp(v.y+dy/box.h,0,limit)});
+  }
+  el.addEventListener("pointerdown",e=>{
+    if(!puzzle||!box||e.button!==0||points.size>=2)return;
+    el.setPointerCapture(e.pointerId);
+    points.set(e.pointerId,local(e,el));begin();
+    if(points.size===2)previousTap=pad=null;
+  });
+  el.addEventListener("pointermove",e=>{
+    if(!points.has(e.pointerId))return;
+    points.set(e.pointerId,local(e,el));
+    const at=position();
+    if(origin.tap&&Math.hypot(at.x-origin.x,at.y-origin.y)<4)return;
+    origin.tap=false;
+    if(points.size===2||view.z>1)move(origin,at,at.d/origin.d);
+  });
+  for(const name of ["pointerup","pointercancel","lostpointercapture"])el.addEventListener(name,e=>{
+    if(!points.delete(e.pointerId))return;
+    if(name==="pointerup"&&origin.tap&&view.z>1){
+      const last=previousTap;
+      previousTap={x:e.clientX,y:e.clientY,time:e.timeStamp};
+      if(last&&e.timeStamp-last.time<380&&Math.hypot(last.x-e.clientX,last.y-e.clientY)<22){
+        previousTap=null;show(home);
+      }
+    }else previousTap=null;
+    begin();
+    if(origin)origin.tap=false;
+  });
+  el.addEventListener("dblclick",e=>{e.preventDefault();if(view.z>1)show(home)});
+  el.addEventListener("gesturestart",e=>{
+    if(!box)return;
+    e.preventDefault();
+    if(points.size>1)return;
+    const [x,y]=gesturePoint(e,el);
+    pad={x,y,view};
+  },{passive:false});
+  el.addEventListener("gesturechange",e=>{
+    e.preventDefault();
+    if(pad&&Number.isFinite(e.scale))move(pad,pad,e.scale);
+  },{passive:false});
+  el.addEventListener("gestureend",e=>{e.preventDefault();pad=null},{passive:false});
+  el.addEventListener("wheel",e=>{
+    if(!box||!(e.ctrlKey||e.metaKey||e.altKey))return;
+    e.preventDefault();
+    const [x,y]=local(e,el);
+    move({x,y,view},{x,y},Math.exp(-clamp(e.deltaY*.009,-.8,.8)));
+  },{passive:false});
+  return (l,top,w,h)=>{
+    box={l,top,w,h};
+    if(owner!==ref){
+      owner=ref;view=home;points.clear();origin=previousTap=pad=null;
+      el.style.touchAction="pan-y";el.dataset.zoom="1";
+    }
+    return view;
+  };
+}
+const gamePhaseView=comparisonZoom("game-phase",drawGamePhase,8);
+const gameBetaView=comparisonZoom("game-beta",drawGameBeta,64);
+
 // Same section and initial conditions for both maps, including while editing.
 const gameSeeds=[],gameLayers=[];
 const gameWindow=()=>.1*Math.sqrt(gameScale(puzzle.level));
@@ -720,7 +803,7 @@ for(let i=0;i<6;i++){
   const y=(i+1.6)/7;
   gameSeeds.push([.37,y],[.63,-y]);
 }
-function gameLayer(f,color,width,height,back){
+function gameLayer(f,color,width,height,back,view){
   const slot=back?0:1,W=2*width,H=2*height,gameSpan=gameWindow();
   let layer=gameLayers[slot];
   if(!layer){
@@ -733,6 +816,7 @@ function gameLayer(f,color,width,height,back){
     layer.mask=ctx.createImageData(W,H);
     layer.source=null;
   }
+  if(layer.view!==view){layer.view=view;layer.source=null}
   if(layer.source===f&&layer.color===color)return canvas;
   if(layer.source!==f){
     const a=layer.mask.data;
@@ -745,8 +829,9 @@ function gameLayer(f,color,width,height,back){
     for(let [x,y] of gameSeeds){
       y*=gameSpan;
       for(let j=0;j<1480;j++){
-        if(Math.abs(y)<=gameSpan){
-          const u=x*(W-2),v=(.5-y/(2*gameSpan))*(H-2);
+        const px=(x-view.x)*view.z,py=(.5-y/(2*gameSpan)-view.y)*view.z;
+        if(px>=0&&px<=1&&py>=0&&py<=1){
+          const u=px*(W-2),v=py*(H-2);
           const ix=Math.floor(u),iy=Math.floor(v);
           const dx=weight+(1-weight)*(u-ix),dy=weight+(1-weight)*(v-iy);
           const ax=1+weight-dx,ay=1+weight-dy;
@@ -778,14 +863,19 @@ function drawGamePhase(){
   const gameSpan=gameWindow();
   const l=53,r=w-12,top=10,b=h-36,width=r-l,height=b-top;
   if(width<1||height<1)return;
-  angleLabels.forEach((v,i)=>{
-    const x=l+width*i/4;
-    line(x,top,x,b,thin,.65);txt(v,x,b+13,13);
-  });
-  for(const i of [-1,0,1]){
-    const y=top+height*(1-i)/2;
-    line(l,y,r,y,i?thin:trace,.8);
-    txt(fmt(i*gameSpan,3),l-6,y,12,muted,"right");
+  const view=gamePhaseView(l,top,width,height),{z,x:left}=view;
+  const high=gameSpan*(1-2*view.y),dy=2*gameSpan/z;
+  const xs=z===1?angleLabels.map((s,i)=>[i/4,s]):
+    axes(left,left+1/z,Math.max(3,Math.floor(width/60))).map(([v,d])=>[v,fmt(v,d)]);
+  for(const [v,label] of xs){
+    const x=l+width*(v-left)*z;
+    line(x,top,x,b,thin,.65);txt(label,x,b+13,13);
+  }
+  const ys=z===1?[-gameSpan,0,gameSpan].map(v=>[v,3]):axes(high-dy,high,4);
+  for(const [v,d] of ys){
+    const y=top+height*(high-v)/dy;
+    line(l,y,r,y,v?thin:trace,.8);
+    txt(fmt(v,d),l-6,y,12,muted,"right");
   }
   txt(angularPositionLabel(),(r+l)/2,h-7,14,ink);
   c.save();c.translate(8,(b+top)/2);c.rotate(-Math.PI/2);
@@ -793,9 +883,9 @@ function drawGamePhase(){
   c.save();
   // Use the saturated centre of each palette so the fine dots keep their hue.
   c.globalAlpha=.6;
-  c.drawImage(gameLayer(comparisonPotential,comparisonScale.stops[4],width,height,true),l,top,width,height);
+  c.drawImage(gameLayer(comparisonPotential,comparisonScale.stops[4],width,height,true,view),l,top,width,height);
   c.globalAlpha=.95;
-  c.drawImage(gameLayer(focusPotential,focusScale.stops[4],width,height,false),l,top,width,height);
+  c.drawImage(gameLayer(focusPotential,focusScale.stops[4],width,height,false,view),l,top,width,height);
   c.restore();
 }
 
@@ -824,9 +914,12 @@ function drawGameBeta(){
   const step=frame.step;
   if(min<frame.lo)frame.lo-=Math.ceil((frame.lo-min)/step)*step;
   if(max>frame.hi)frame.hi+=Math.ceil((max-frame.hi)/step)*step;
-  const {lo,hi}=frame;
   const l=48,r=w-16,top=14,b=h-39;
-  const X=x=>l+(x+.5)*(r-l),Y=y=>b-(y-lo)*(b-top)/(hi-lo);
+  if(r<=l||b<=top)return;
+  const view=gameBetaView(l,top,r-l,b-top),{z}=view;
+  const left=view.x-.5,right=left+1/z,range=frame.hi-frame.lo;
+  const hi=frame.hi-view.y*range,lo=hi-range/z;
+  const X=x=>l+(x-left)*z*(r-l),Y=y=>b-(y-lo)*(b-top)/(hi-lo);
   const unit=puzzle.level===5?1e5:puzzle.level>=3?1e4:1e3;
   txt(unit===1e5?"×10⁻⁵":unit===1e4?"×10⁻⁴":"×10⁻³",l-6,9,11,ink,"right");
   for(const [v,d] of axes(lo*unit,hi*unit,Math.max(3,Math.floor((b-top)/28)))){
@@ -834,27 +927,52 @@ function drawGameBeta(){
     line(l,y,r,y,v?thin:trace,.75);
     if(y>=22)txt(fmt(v,d),l-6,y,12,muted,"right");
   }
-  ["−½","−¼","0","¼","½"].forEach((label,i)=>{
-    const x=X(i/4-.5);
-    line(x,top,x,b,i===2?trace:thin,.75);
+  const ticks=z===1?["−½","−¼","0","¼","½"].map((s,i)=>[i/4-.5,s]):
+    axes(left,right,Math.max(3,Math.floor((r-l)/59))).map(([v,d])=>[v,fmt(v,d)]);
+  for(const [v,label] of ticks){
+    const x=X(v);
+    line(x,top,x,b,v===0?trace:thin,.75);
     txt(label,x,b+11,13);
-  });
+  }
   line(l,b,r,b,trace,1.2);
   txt(tr("Rotation number","Nombre de rotation"),(l+r)/2,h-8,13,ink);
-  // The relative action is even in the rotation number. Mirror the
-  // positive samples without introducing an extra vertex at zero.
-  function draw(points,color,width,dash){
-    c.beginPath();
-    for(let i=1-points.length;i<points.length;i++){
-      const {w,v}=points[Math.abs(i)];
-      const x=X(i<0?-w:w),y=Y(v);
-      if(i===1-points.length)c.moveTo(x,y);else c.lineTo(x,y);
+  // Keep the original curves while pinching, then sample the visible range
+  // with the same solver as II. A new gesture or edit invalidates the job.
+  if(frame.view!==view||frame.active!==active){
+    clearTimeout(frame.timer);
+    frame.view=view;frame.active=active;frame.detail=null;
+    if(z>1&&!drawing){
+      const current=()=>puzzle&&drawGameBeta.frame===frame&&frame.view===view&&frame.active===active;
+      const pairs=[focusPotential,comparisonPotential].map(f=>[f,samplesFor(f)]);
+      frame.timer=setTimeout(()=>{
+        if(!current())return;
+        const extra=zoomGrid(left,right,true);
+        const solver=fillMesh(extra,pairs);
+        function batch(){
+          if(!current())return;
+          const until=performance.now()+6;
+          while(!solver.next().done){
+            if(performance.now()>=until){frame.timer=setTimeout(batch,0);return}
+          }
+          frame.detail={extra,pairs};drawGameBeta();
+        }
+        batch();
+      },110);
     }
+  }
+  function draw(points,color,width,dash,index){
+    const samples=new Map(points.flatMap(({w,v})=>[[w,v],[-w,v]]));
+    if(frame.detail){
+      const {pairs,extra}=frame.detail;
+      for(const {w} of extra)samples.set(w,pairs[index][1].get(Math.abs(w)));
+    }
+    c.beginPath();
+    for(const [w,v] of [...samples].sort((a,b)=>a[0]-b[0]))c.lineTo(X(w),Y(v));
     c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);c.stroke();
   }
-  c.save();
-  draw(active,focusColor,3,[]);
-  draw(target,comparisonColor,2.4,[6,5]);
+  c.save();c.beginPath();c.rect(l,top,r-l,b-top);c.clip();
+  draw(active,focusColor,3,[],0);
+  draw(target,comparisonColor,2.4,[6,5],1);
   c.restore();
   canvas.setAttribute("aria-label",tr(
     "β − β₀ versus rotation number. Solid pink for the drawing, dashed green for the target.",
@@ -1450,21 +1568,29 @@ stage.addEventListener("wheel",e=>{
   viewAt(cam.z*Math.exp(-clamp(delta*.009,-.8,.8)),focus,focus.a,focus.v);
   updateZoom();
 },{passive:false});
+// Safari can send gesture events as well as two touch pointers. Let only
+// one of the two streams update the graph, and never zoom the page with it.
+function gesturePoint(event,canvas){
+  const pt=local(event,canvas);
+  return pt.every(Number.isFinite)?pt:[canvas.clientWidth/2,canvas.clientHeight/2];
+}
 let trackpad=null;
 stage.addEventListener("gesturestart",e=>{
-  if(!phaseBox||pointers.size>1)return;
+  if(!phaseBox)return;
   e.preventDefault();
-  trackpad={z:cam.z,focus:coordinates(...local(e,phasePanel))};
+  trackpad=pointers.size>1?null:{z:cam.z,focus:coordinates(...gesturePoint(e,phasePanel))};
 },{passive:false});
 stage.addEventListener("gesturechange",e=>{
-  if(!trackpad||pointers.size>1||!Number.isFinite(e.scale))return;
+  if(!phaseBox)return;
   e.preventDefault();
+  if(!trackpad||pointers.size>1||!Number.isFinite(e.scale))return;
   const {z,focus}=trackpad;
   viewAt(z*e.scale,focus,focus.a,focus.v);updateZoom();
 },{passive:false});
 stage.addEventListener("gestureend",e=>{
-  if(!trackpad)return;
-  e.preventDefault();trackpad=null;finishZoom();
+  if(!phaseBox)return;
+  e.preventDefault();
+  if(trackpad){trackpad=null;finishZoom()}
 },{passive:false});
 const pointers=new Map();
 let gesture=null;
@@ -1478,6 +1604,7 @@ function beginGesture(noPick=false,onPoint=false){
     stage.dataset.dragging="";
   }
   if(b){
+    trackpad=null;
     g.distance=Math.max(5,Math.hypot(a[0]-b[0],a[1]-b[1]));
     g.focus=coordinates((a[0]+b[0])/2,(a[1]+b[1])/2);
     g.noPick=true;
@@ -1657,7 +1784,7 @@ function calculate(full){
 }
 function rewind(){
   count=0;elapsed=0;
-  if(page===1&&series&&!pauseAtSample)baseTime=performance.now();
+  if(page===1&&series)baseTime=performance.now();
   else freeze();
   if(page===1&&pinned!==null){
     resolveSelection();
@@ -3423,17 +3550,20 @@ plot.addEventListener("wheel",e=>{
 },{passive:false});
 let betaPad=null;
 plot.addEventListener("gesturestart",e=>{
-  if(!plotDomain||betaPointers.size>1)return;
+  if(!plotDomain)return;
   e.preventDefault();
-  betaPad={z:betaView.z,focus:betaPoint(local(e,plot))};
+  betaPad=betaPointers.size>1?null:{z:betaView.z,focus:betaPoint(gesturePoint(e,plot))};
 },{passive:false});
 plot.addEventListener("gesturechange",e=>{
+  if(!plotDomain)return;
+  e.preventDefault();
   if(!betaPad||betaPointers.size>1||!Number.isFinite(e.scale))return;
-  e.preventDefault();focusBeta(betaPad.z*e.scale,betaPad.focus);
+  focusBeta(betaPad.z*e.scale,betaPad.focus);
 },{passive:false});
 plot.addEventListener("gestureend",e=>{
-  if(!betaPad)return;
-  e.preventDefault();betaPad=null;finishBetaZoom();
+  if(!plotDomain)return;
+  e.preventDefault();
+  if(betaPad){betaPad=null;finishBetaZoom()}
 },{passive:false});
 function speedAt(e){
   const {l,r,left,right,dx}=plotDomain;
@@ -3461,7 +3591,7 @@ function startBetaGesture(blockTap=false){
   if(!a){betaGesture=null;return}
   const g=betaGesture={a,view:betaView,box:plotDomain,blockTap,moved:false};
   if(b){
-    g.blockTap=true;
+    betaPad=null;g.blockTap=true;
     g.length=Math.max(5,Math.hypot(a[0]-b[0],a[1]-b[1]));
     g.focus=betaPoint([(a[0]+b[0])/2,(a[1]+b[1])/2]);
   }
@@ -3805,15 +3935,14 @@ function restore(data,local=false){
   updateFunctions();rewind();ui();render();
 }
 function playbackLabel(){
-  const playing=series&&!pauseAtSample;
   if(page===1&&focusPotential)motionLabels();
-  play.classList.toggle("running",playing);
-  play.textContent=playing?"Pause":(elapsed||count)?tr("Resume","Reprendre"):tr("Play","Lecture");
+  play.classList.toggle("running",series);
+  play.textContent=series?"Pause":(elapsed||count)?tr("Resume","Reprendre"):tr("Play","Lecture");
 }
 function freeze(){
-  previousKick=null;
+  // Keep the exact position within the flight, including an unfinished fade.
   playbackHolds.clear();
-  series=pauseAtSample=false;
+  series=false;
   cancelAnimationFrame(frame);playbackLabel();
 }
 // Keep Play on while editing. A second touch may start another gesture,
@@ -3855,27 +3984,20 @@ function tick(now){
   const step=count,wasFading=previousKick&&!reduce.matches&&elapsed<fadeTime;
   const wasPulsing=!reduce.matches&&elapsed<.58;
   baseTime=now;
-  // Finish the current free flight, then stop immediately before the kick.
-  // A second press before arrival cancels the pending pause.
-  if(pauseAtSample&&dt>=1-elapsed){
-    advanceMotion(1-elapsed);
-    freeze();
-  }else if(dt>0)advanceMotion(dt);
+  if(dt>0)advanceMotion(dt);
   pendulum();
   if(count!==step||wasFading)drawWave(true);
   if(count!==step||wasPulsing)livePortrait();
   if(series)frame=requestAnimationFrame(tick);
 }
 function startSeries(){
-  if(series){
-    if(!elapsed||reduce.matches||playbackHolds.size)freeze();
-    else {pauseAtSample=!pauseAtSample;playbackLabel()}
-    return;
-  }
+  if(series){freeze();return}
+  if(page!==1||drag||drawing||pointers.size)return;
   series=true;playbackLabel();
   runClock();
 }
 function runClock(){
+  cancelAnimationFrame(frame);
   baseTime=performance.now();
   frame=requestAnimationFrame(tick);
 }
@@ -4001,7 +4123,7 @@ const envelope=find("envelope");
 const command=/Mac|iPhone|iPad/.test(navigator.platform)?"⌘":"Ctrl";
 const modified=e=>e.metaKey||e.ctrlKey;
 const resetHint=()=>matchMedia("(pointer:coarse)").matches
-  ?tr("Double-tap to reset","Double appui pour réinitialiser")
+  ?tr("Double-tap to reset","Double-clic pour réinitialiser")
   :tr("Double-click to reset","Double-clic pour réinitialiser");
 function gestureLabel(tool){
   if(!tool&&lastTap?.touch&&lastTap.kind==="shape"&&lastTap.points===anchors())return resetHint();
@@ -4020,7 +4142,7 @@ function gestureLabel(tool){
 }
 function moveHint(){
   return matchMedia("(pointer:coarse)").matches
-    ?tr("Double-tap to remove","Double appui pour supprimer")
+    ?tr("Double-tap to remove","Double-clic pour supprimer")
     :command+tr(" + click to remove"," + clic pour supprimer");
 }
 // The help panel is a sibling of the canvas, outside its drawing gestures.
@@ -4028,7 +4150,7 @@ const drawInfo=find("draw-info"),infoButton=find("info-button"),commands=find("d
 function drawingHelp(open,input="mouse"){
   if(open){
     const touch=input==="touch",keyboard=input==="keyboard";
-    const twice=touch?tr("Double-tap","Double appui"):tr("Double-click","Double-clic");
+    const twice=tr(touch?"Double-tap":"Double-click","Double-clic");
     commands.replaceChildren();
     function row(subject,description,mark){
       const pair=document.createElement("div"),term=document.createElement("dt"),action=document.createElement("dd");
@@ -4042,7 +4164,7 @@ function drawingHelp(open,input="mouse"){
       row("Page ↑ / ↓",tr("Reshape the segment on the right.","Modifier la forme du segment à droite."));
       row(tr("Home","Début"),tr("Reset this segment.","Réinitialiser ce segment."));
     }else{
-      row(touch?tr("Tap","Appui"):tr("Click","Clic"),tr("Add a point.","Ajouter un point."));
+      row(tr(touch?"Tap":"Click","Clic"),tr("Add a point.","Ajouter un point."));
       row(tr("Drag","Glisser"),tr("Draw on the background or bend the curve.","Dessiner sur le fond ou déformer la courbe."));
       row(tr("Square","Carré"),tr("Drag to move a point.","Glisser pour déplacer un point."),"square");
       row(tr("Diamond","Losange"),tr("Drag up for waves, down for triangles.","Glisser vers le haut pour des oscillations, vers le bas pour des triangles."),"diamond");
@@ -4072,7 +4194,7 @@ function paintEnvelope({c,X,Y,dot,curve,w,animated,penAt}){
   const help=tr("A click adds a point. Double-clicking an interior square or clicking it with "+command+" removes it. Dragging moves a square, bends the curve or draws on the background. Insert adds a point and Delete removes it.",
         "Un clic ajoute un point. Un double-clic ou "+command+" + clic supprime un carré intérieur. Un glissement déplace un carré, infléchit la courbe ou dessine à main levée sur le fond. Inser ajoute un point et Suppr le retire.");
   const gestures=tr("Moving a diamond up adds waves, moving it down creates triangles. A double-click or double-tap resets that segment. Arrow keys move the selected point. Shift allows fine adjustments. Page Up and Page Down reshape the segment to its right. Home resets it.",
-    "Le losange ajoute des oscillations vers le haut et forme des triangles vers le bas. Un double-clic ou un double appui réinitialise le segment. Les flèches déplacent le point sélectionné, plus finement avec Maj. Page précédente et Page suivante modifient le segment à droite. Début le réinitialise.");
+    "Le losange ajoute des oscillations vers le haut et forme des triangles vers le bas. Un double-clic réinitialise le segment. Les flèches déplacent le point sélectionné, plus finement avec Maj. Page précédente et Page suivante modifient le segment à droite. Début le réinitialise.");
   const guide=tr("Up and down change the height of the selected square. The other half of the curve follows by symmetry.","Les flèches haut et bas règlent la hauteur du carré sélectionné. L’autre moitié de la courbe suit par symétrie.");
   if(!animated)writeText("envelope-help",puzzle?guide:help+" "+gestures);
   if(envelope.childElementCount!==a.length-1){
@@ -4121,6 +4243,8 @@ function paintEnvelope({c,X,Y,dot,curve,w,animated,penAt}){
     const max=puzzle?gameScale(puzzle.level)*U:U,min=-max;
     el.setAttribute("aria-valuemin",min);el.setAttribute("aria-valuemax",max);
     el.style.left=100*x/w+"%";el.style.top=py+"px";
+    // Describe the direction only when the corresponding hint is visible.
+    const adjust=puzzle?.hint===i&&concealing()?comparisonPotential.V(u)-y:0;
     const cue=adjust>0?tr(", move up",", à relever"):adjust<0?tr(", move down",", à abaisser"):"";
     el.setAttribute("aria-label",tr("Potential at angular position ","Potentiel à la position angulaire ")+fmt(u,4)+cue);
     el.setAttribute("aria-valuenow",clamp(y,min,max));
